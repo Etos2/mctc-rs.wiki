@@ -4,17 +4,18 @@ Records are encoded as CodecId, TypeID, Length, Value and Guard (CTLVG).
 
 Overall, the header asserts the type of data contained and any appriorate flags. The codec table contains the codecs utilised within this format, and specifies the layout of associated records. Records contain the binary data, encoded in the "CTLVG" format.
 
-`Header -> Codec Table -> [Record]...`
+`[Header -> Codec Table] -> [Record... -> EoS]`
 
 Note that this format is **not** an interface description language, where records contain fundamental data types describing a data structure.
 While a codec can implement something similar to this, the expectation is that records contain pre-defined data structures
 
 These terms are defined as such:
-**CodecID** - An ID belonging to an existing codec defined within the header file.
-**TypeID** - The ID of the type, belonging to the preceeding codec.
-**Length** - The length of the Value in bytes.
-**Value/Content** - The binary contents of the record, which only the associated codec can correctly interpret.
-**Guard** - A NULL byte corresponding to the end of a record.
+| Term | Description |
+| --- | --- |
+| Codec | An external specification defining how the contents of a record is interpreted |
+| Type | Defines the type of content within a record |
+| Value/ Content | The binary contents of the record, which only the associated codec can correctly interpret |
+| Guard | A NULL byte corresponding to the end of a record |
 
 # Header
 The header consists of a magic number, a version, and flags.
