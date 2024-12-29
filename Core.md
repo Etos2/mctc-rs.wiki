@@ -51,7 +51,7 @@ The CodecID establishes the association to a codec, and the TypeID established w
 The value is preceeded by a Length, and followed by a Guard (Null byte).
 
 Note that the length of TypeID and Length varies depending on the Codec entry, from 1 to 8 bytes.
-CodecId, TypeID, Length, Value and Guard 
+CodecId, TypeID, Length, Value and Guard. If Length is zero, then no Guard is present.
 
 | Bits | Field | Description |
 | --- | --- | --- |
