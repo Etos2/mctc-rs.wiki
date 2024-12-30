@@ -39,7 +39,7 @@ The codec table contains all required codecs to interpret the file.
 
 ### Reserved CodecIDs
 Some CodecIDs are reserved.
-Currently, CodecID 0xFF is reserved for indicating EoS.
+Currently, CodecID 0xFFFF is reserved for indicating EoS.
 
 # Record
 Each record contains binary data which can be interpreted by the associated codec.
