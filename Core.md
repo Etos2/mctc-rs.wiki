@@ -29,20 +29,17 @@ The header consists of a magic number, a version, and flags.
 
 # Codec Table
 The codec table contains all required codecs to interpret the file.
-They also define the format of a record, varying the length of TypeID and Length, allowing records to contain more data.
 
 | Bits | Field | Description |
 | --- | --- | --- |
 | 8 | Length | Length of the entry (exluding Length and Guard) |
 | 8 | CodecID | Unique ID of the Codec |
-| 4 | TypeIDBytes| Amount of bytes in the TypeID |
-| 4 | LengthBytes| Amount of bytes in the Length |
 | 32-512 | CodecName | Ascii string (4-64 characters) |
 | 8 | Guard | Null byte (0x00) |
 
 ### Reserved CodecIDs
 Some CodecIDs are reserved.
-Currently, CodecID 0xFF is reserved for indicated EoS.
+Currently, CodecID 0xFF is reserved for indicating EoS.
 
 # Record
 Each record contains binary data which can be interpreted by the associated codec.
@@ -50,14 +47,13 @@ This association is accomplished with an ID, which consists of the CodecID and T
 The CodecID establishes the association to a codec, and the TypeID established what is contained within the record.
 The value is preceeded by a Length, and followed by a Guard (Null byte).
 
-Note that the length of TypeID and Length varies depending on the Codec entry, from 1 to 8 bytes.
-CodecId, TypeID, Length, Value and Guard. If Length is zero, then no Guard is present.
+Note that length is 32 bits, and data exceeding ~4.3 GB will need to be separated into chunks. Codecs should be able to handle chunking even if other data from other codecs is inserted inbetween. It is recommended to keep data under the threshold to enable recursive records (e.g. a codec implements compression on records belong to other codecs).
 
 | Bits | Field | Description |
 | --- | --- | --- |
-| 8 | CodecID | Associated Codec |
-| 8-64 | TypeID | The type of data contained |
-| 8-64 | Length | The length of the Value |
+| 16 | CodecID | Associated Codec |
+| 16 | TypeID | The type of data contained |
+| 32 | Length | The length of the Value |
 | Var | Value | |
 | 8 | Guard | Null byte (0x00) |
 
