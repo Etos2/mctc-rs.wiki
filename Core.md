@@ -33,7 +33,7 @@ The codec table contains all required codecs to interpret the file.
 | Bits | Field | Description |
 | --- | --- | --- |
 | 8 | Length | Length of the entry (exluding Length and Guard) |
-| 8 | CodecID | Unique ID of the Codec |
+| 16 | CodecID | Unique ID of the Codec |
 | 32-512 | CodecName | Ascii string (4-64 characters) |
 | 8 | Guard | Null byte (0x00) |
 
