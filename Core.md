@@ -51,11 +51,25 @@ Note that length is 32 bits, and data exceeding ~4.3 GB will need to be separate
 
 | Bits | Field | Description |
 | --- | --- | --- |
-| 16 | CodecID | Associated Codec |
-| 16 | TypeID | The type of data contained |
-| 32 | Length | The length of the Value |
+| PV | CodecID | Associated Codec |
+| PV | TypeID | The type of data contained |
+| PV | Length | The length of the Value |
 | Var | Value | |
 | 8 | Guard | Null byte (0x00) |
+
+Also note the "PV" type representing a prefix varint, an encoding for a variable int. The first 8 bits encode the length via trailing zeros, guarded by a high bit. The bits left-most to the guard hold data. This byte is then followed by the rest of the bytes required to store the integer.
+
+| Length | Capacity | Bits |
+| --- | --- | --- |
+| 0 | 7 bits | XXXXXXX1 |
+| 1 | 14 bits | XXXXXX10 |
+| 2 | 21 bits | XXXXX100 |
+| 3 | 28 bits | XXXX1000 |
+| 4 | 35 bits | XXX10000 |
+| 5 | 42 bits | XX100000 |
+| 6 | 49 bits | X1000000 |
+| 7 | 56 bits | 10000000 |
+| 8 | 64 bits | 00000000 |
 
 ### Reserved TypeIDs
 Some TypeIDs may be reserved in the future.
