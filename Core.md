@@ -51,13 +51,13 @@ Note that length is 32 bits, and data exceeding ~4.3 GB will need to be separate
 
 | Bits | Field | Description |
 | --- | --- | --- |
-| PV | CodecID | Associated Codec |
-| PV | TypeID | The type of data contained |
-| PV | Length | The length of the Value |
+| 8-72 | CodecID | Associated Codec (prefix varint) |
+| 8-72 | TypeID | The type of data contained (prefix varint) |
+| 8-72 | Length | The length of the Value (prefix varint) |
 | Var | Value | |
 | 8 | Guard | Null byte (0x00) |
 
-Also note the "PV" type representing a prefix varint, an encoding for a variable int. The first 8 bits encode the length via trailing zeros, guarded by a high bit. The bits left-most to the guard hold data. This byte is then followed by the rest of the bytes required to store the integer.
+Note that the ID and length fields use a prefix varint, an encoding for a variable size integer. The first 8 bits encode the length via trailing zeros, guarded by a high bit. The bits left-most to the guard hold data. This byte is then followed by the rest of the bytes required to store the integer.
 
 | Length | Capacity | Bits |
 | --- | --- | --- |
