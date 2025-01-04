@@ -9,13 +9,28 @@ Overall, the header asserts the type of data contained and any appriorate flags.
 Note that this format is **not** an interface description language, where records contain fundamental data types describing a data structure.
 While a codec can implement something similar to this, the expectation is that records contain pre-defined data structures
 
-These terms are defined as such:
+## Terms
 | Term | Description |
 | --- | --- |
 | Codec | An external specification defining how the contents of a record is interpreted |
 | Type | Defines the type of content within a record |
 | Value/ Content | The binary contents of the record, which only the associated codec can correctly interpret |
 | Guard | A NULL byte corresponding to the end of a record |
+
+## Prefix Varint
+Note that the ID and length fields use a prefix varint, an encoding for a variable size integer. The first 8 bits encode the length via trailing zeros, guarded by a high bit. The bits left-most to the guard hold data. This byte is then followed by the rest of the bytes required to store the integer.
+
+| Bytes | Capacity | Bits |
+| --- | --- | --- |
+| 1 | 7 bits | XXXXXXX1 |
+| 2 | 14 bits | XXXXXX10 |
+| 3 | 21 bits | XXXXX100 |
+| 4 | 28 bits | XXXX1000 |
+| 5 | 35 bits | XXX10000 |
+| 6 | 42 bits | XX100000 |
+| 7 | 49 bits | X1000000 |
+| 8 | 56 bits | 10000000 |
+| 9 | 64 bits | 00000000 |
 
 # Header
 The header consists of a magic number, a version, and flags.
@@ -33,7 +48,7 @@ The codec table contains all required codecs to interpret the file.
 | Bits | Field | Description |
 | --- | --- | --- |
 | 8 | Length | Length of the entry (exluding Length and Guard) |
-| 16 | CodecID | Unique ID of the Codec |
+| PV | CodecID | Unique ID of the Codec (prefix varint) |
 | 32-512 | CodecName | Ascii string (4-64 characters) |
 | 8 | Guard | Null byte (0x00) |
 
@@ -51,25 +66,11 @@ Note that length is 32 bits, and data exceeding ~4.3 GB will need to be separate
 
 | Bits | Field | Description |
 | --- | --- | --- |
-| 8-72 | CodecID | Associated Codec (prefix varint) |
-| 8-72 | TypeID | The type of data contained (prefix varint) |
-| 8-72 | Length | The length of the Value (prefix varint) |
-| Var | Value | |
+| PV | CodecID | Associated Codec (prefix varint) |
+| PV | TypeID | The type of data contained (prefix varint) |
+| PV | Length | The length of the Value (prefix varint) |
+| 0-Alot | Value | |
 | 8 | Guard | Null byte (0x00) |
-
-Note that the ID and length fields use a prefix varint, an encoding for a variable size integer. The first 8 bits encode the length via trailing zeros, guarded by a high bit. The bits left-most to the guard hold data. This byte is then followed by the rest of the bytes required to store the integer.
-
-| Length | Capacity | Bits |
-| --- | --- | --- |
-| 0 | 7 bits | XXXXXXX1 |
-| 1 | 14 bits | XXXXXX10 |
-| 2 | 21 bits | XXXXX100 |
-| 3 | 28 bits | XXXX1000 |
-| 4 | 35 bits | XXX10000 |
-| 5 | 42 bits | XX100000 |
-| 6 | 49 bits | X1000000 |
-| 7 | 56 bits | 10000000 |
-| 8 | 64 bits | 00000000 |
 
 ### Reserved TypeIDs
 Some TypeIDs may be reserved in the future.
