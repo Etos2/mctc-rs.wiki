@@ -18,7 +18,8 @@ While a codec can implement something similar to this, the expectation is that r
 | Guard | A NULL byte corresponding to the end of a record |
 
 ## Prefix Varint
-Note that the ID and length fields use a prefix varint, an encoding for a variable size integer. The first 8 bits encode the length via trailing zeros, guarded by a high bit. The bits left-most to the guard hold data. This byte is then followed by the rest of the bytes required to store the integer.
+Note that the ID and length fields use a prefix varint, an encoding for a variable size integer. The first 8 bits, known as the tag, encode the length via trailing zeros, guarded by a high bit. The bits left-most to the guard hold data. This byte is then followed by the rest of the bytes required to store the integer.
+The bytes column is inclusive of the tag byte.
 
 | Bytes | Capacity | Bits |
 | --- | --- | --- |
