@@ -50,6 +50,7 @@ The codec table contains all required codecs to interpret the file.
 | --- | --- | --- |
 | 8 | Length | Length of the entry (exluding Length and Guard) |
 | 64 | CodecID | Unique ID of the Codec |
+| 16 | CodecVersion | An incremental version counter (higher is always newer) |
 | 32-512 | CodecName | Ascii string (4-64 characters) |
 | 8 | Guard | Null byte (0x00) |
 
