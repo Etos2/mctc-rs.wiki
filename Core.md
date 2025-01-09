@@ -45,12 +45,13 @@ The header consists of a magic number, a version, and flags.
 
 # Codec Table
 The codec table contains all required codecs to interpret the file.
+The position of the codec in the table is it's ID.
+Entries can be empty for lazy deletion, in which case the length is 0x00 and there is no Guard byte.
 
 | Bits | Field | Description |
 | --- | --- | --- |
-| 8 | Length | Length of the entry (exluding Length and Guard) |
-| 64 | CodecID | Unique ID of the Codec |
-| 16 | CodecVersion | An incremental version counter (higher is always newer) |
+| 8 | Length | Length of the entry (exluding Length and Guard), can be empty |
+| 16 | Version | Incremental version number, higher is newer |
 | 32-512 | CodecName | Ascii string (4-64 characters) |
 | 8 | Guard | Null byte (0x00) |
 
