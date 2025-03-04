@@ -39,6 +39,7 @@ The header consists of a magic number, a version, and flags.
 | Bits | Field | Description |
 | --- | --- | --- |
 | 32 | MagicByte | Fixed length ascii string ("MCTC") |
+| 32 | Length | Length of following data (excluding magic bytes and itself but including Guard of final codec entry) |
 | 16 | Version | Currently unused (0) |
 | 16 | Flags | Currently unused |
 | 16 | CodecEntries | Amount of codec entries in the table |
@@ -50,7 +51,7 @@ Entries can be empty for lazy deletion, in which case the length is 0x00 and the
 
 | Bits | Field | Description |
 | --- | --- | --- |
-| 8 | Length | Length of the entry (exluding Length and Guard), can be empty |
+| 8 | Length | Length of the entry (excluding itself and including Guard), can be empty |
 | 16 | Version | Incremental version number, higher is newer |
 | 32-512 | CodecName | Ascii string (4-64 characters) |
 | 8 | Guard | Null byte (0x00) |
@@ -71,7 +72,7 @@ Note that length is 32 bits, and data exceeding ~4.3 GB will need to be separate
 | --- | --- | --- |
 | PV | CodecID | Associated Codec (prefix varint) |
 | PV | TypeID | The type of data contained (prefix varint) |
-| PV | Length | The length of the Value (prefix varint) |
+| PV | Length | The length of the Value (prefix varint, includes guard) |
 | 0-Alot | Value | |
 | 8 | Guard | Null byte (0x00) |
 
