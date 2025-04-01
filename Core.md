@@ -51,7 +51,7 @@ Entries can be empty for lazy deletion, in which case the length is 0x00 and the
 
 | Bits | Field | Description |
 | --- | --- | --- |
-| 8 | Length | Length of the entry (excluding itself and Guard), can be empty |
+| 8 | Length | Length of the entry (excluding itself), can be zero |
 | 16 | Version | Incremental version number, higher is newer |
 | 32-512 | CodecName | Ascii string (4-64 characters) |
 | 8 | Guard | Null byte (0x00) |
